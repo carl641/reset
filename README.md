@@ -22,6 +22,7 @@ npx http-server -p 8080
 | `policies/cancellation/index.html` | The cancellation and no-show policy, linked from every footer |
 | `privacy/index.html` | The privacy policy, linked from every footer |
 | `terms/index.html` | The terms & conditions, linked from every footer |
+| `thanks/index.html` | The thank-you page form submissions redirect to (`/thanks/`). Marked `noindex` and kept out of the nav |
 | `booking.js` | The Boulevard self-booking overlay — loads the injector and opens it from every booking button |
 | `styles.css` | All styling for every page. Palette, type and layout tokens live in `:root` |
 | `assets/` | Logo, the five photographs from the mockup, eleven abstract fields, and Dr. Candy Ellis' portrait |
