@@ -1639,6 +1639,16 @@ address { font-style: normal; }
 .prep__block .step__copy + address { margin-top: 22px; }
 .prep__block--wide { grid-column: 1 / -1; }
 
+/* The thank-you page points onward from inside its cards, so links in a
+   card's copy need to read as links. */
+.prep__block .step__copy a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--tan);
+  text-underline-offset: 3px;
+}
+.prep__block .step__copy a:hover { color: var(--sage-dark); }
+
 /* The terms run longer sections, broken by small titled subsections and
    lists that close on a paragraph. */
 .policy__subhead {
