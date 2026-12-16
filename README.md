@@ -290,7 +290,8 @@ expect" button now point at these two pages instead of `#`.
 
 Every wellness and recovery booking button on the site opens the Boulevard
 self-booking overlay. `booking.js` loads Boulevard's injector once per page,
-calls `blvd.init()` with the studio's `businessId`, and opens the overlay from
+calls `blvd.init()` with the studio's `businessId` and GA4 `gaMeasurementId`
+(`G-2MWGVT21XM`, so Boulevard reports booking events to Analytics), and opens the overlay from
 any element carrying `data-blvd-book` — the header's "Book a Reset", the hero
 and CTA-band buttons, the per-service "Book …" buttons on the nine wellness
 pages, and both membership tier buttons. Adding a booking button anywhere else

@@ -14,6 +14,7 @@
 
   var config = {
     businessId: '605d9300-a1cb-49d9-9c9c-6cc301f908da',
+    gaMeasurementId: 'G-2MWGVT21XM',
   };
 
   var loaded = false;
