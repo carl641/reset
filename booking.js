@@ -16,7 +16,15 @@
    but only waits ~500 ms before building its widget iframe; if GTM is slower
    than that, the iframe is created without the ids and every booking from the
    page view reaches GA4 with no traffic source. Asking first means Boulevard's
-   own request is answered instantly. */
+   own request is answered instantly.
+
+   Even after `blvd.init` returns, the overlay isn't built until Boulevard's
+   `blvd.continueInit` runs, so a click that arrives before then is held and
+   replayed from there (see start()).
+
+   Pages load this file as `booking.js?v=YYYYMMDD` because the host caches .js
+   for 7 days. Bump the version in every page's <script> tag whenever this file
+   changes; the same goes for nav.js and ticker.js. */
 (function (document) {
 
   var config = {
@@ -27,6 +35,7 @@
   var GA_TIMEOUT = 4000;
 
   var loaded = false;
+  var started = false;
   var queued = null;
   var injectorReady = false;
   var gaReady = false;
@@ -61,17 +70,36 @@
   });
 
   /* Init only once both the injector has loaded and GA has answered (or timed
-     out), then replay any click that arrived in the meantime. */
+     out). blvd.init returns before the overlay exists: Boulevard waits up to
+     500 ms for its own gtag answer, then builds the overlay in
+     blvd.continueInit. A click replayed before that is silently dropped, so
+     replay it from continueInit (with a fallback in case Boulevard renames it). */
   function start() {
-    if (loaded || !injectorReady || !gaReady) return;
+    if (started || !injectorReady || !gaReady) return;
+    started = true;
+
+    var continueInit = blvd.continueInit;
+    var fallback = setTimeout(ready, 1500);
+
+    function ready() {
+      if (loaded) return;
+      clearTimeout(fallback);
+      loaded = true;
+      if (queued) {
+        open(queued.args);
+        queued = null;
+      }
+    }
+
+    if (typeof continueInit === 'function') {
+      blvd.continueInit = function () {
+        var result = continueInit.apply(this, arguments);
+        ready();
+        return result;
+      };
+    }
 
     blvd.init(config);
-    loaded = true;
-
-    if (queued) {
-      open(queued.args);
-      queued = null;
-    }
   }
 
   /* If GA never answers (ad blocker, GTM blocked, consent denied) the timeout
