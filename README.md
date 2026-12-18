@@ -310,8 +310,14 @@ visitor on the page.
 
 The buttons keep `href="#"` and the handler cancels the jump, so the markup
 still reads as a link and a click never scrolls the page. A click that lands
-before the injector has finished downloading is held and replayed once it loads,
-rather than being dropped.
+before the overlay is ready (injector still downloading, GA still loading, or
+Boulevard still finishing `init`) is held and replayed once Boulevard's
+`blvd.continueInit` has built the overlay, rather than being dropped.
+
+Pages load `booking.js`, `nav.js` and `ticker.js` with a version query string
+(`booking.js?v=20261218`) because the host caches `.js` for 7 days. Bump the
+version in every page's `<script>` tag whenever one of those files changes, or
+returning visitors keep running the old copy.
 
 Boulevard can open the overlay directly on a service or category rather than at
 the menu. `booking.js` supports that through two optional attributes on any
