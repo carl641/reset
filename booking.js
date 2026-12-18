@@ -22,9 +22,10 @@
    `blvd.continueInit` runs, so a click that arrives before then is held and
    replayed from there (see start()).
 
-   Pages load this file as `booking.js?v=YYYYMMDD` because the host caches .js
-   for 7 days. Bump the version in every page's <script> tag whenever this file
-   changes; the same goes for nav.js and ticker.js. */
+   Pages load this file as `booking.js?v=YYYYMMDD` so browsers fetch a new copy
+   when it changes (.htaccess caches .js for a day). Bump the version in every
+   page's <script> tag whenever this file changes; the same goes for nav.js,
+   ticker.js and styles.css. */
 (function (document) {
 
   var config = {
