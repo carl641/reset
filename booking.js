@@ -9,7 +9,14 @@
      data-blvd-visit-type  "SELF_VISIT" or "GROUP_VISIT"
 
    Neither is set anywhere yet — the service ids come out of the Boulevard
-   dashboard — so every button currently opens the overlay at its menu. */
+   dashboard — so every button currently opens the overlay at its menu.
+
+   `blvd.init` is held until the Google tag has handed over the visitor's GA4
+   client_id and session_id (or 4 s pass). Boulevard asks gtag for them itself
+   but only waits ~500 ms before building its widget iframe; if GTM is slower
+   than that, the iframe is created without the ids and every booking from the
+   page view reaches GA4 with no traffic source. Asking first means Boulevard's
+   own request is answered instantly. */
 (function (document) {
 
   var config = {
@@ -17,8 +24,12 @@
     gaMeasurementId: 'G-2MWGVT21XM',
   };
 
+  var GA_TIMEOUT = 4000;
+
   var loaded = false;
   var queued = null;
+  var injectorReady = false;
+  var gaReady = false;
 
   function argsFor(el) {
     var urlParams = {};
@@ -49,12 +60,11 @@
     open(argsFor(el));
   });
 
-  var script = document.createElement('script');
-  var first = document.querySelector('script');
+  /* Init only once both the injector has loaded and GA has answered (or timed
+     out), then replay any click that arrived in the meantime. */
+  function start() {
+    if (loaded || !injectorReady || !gaReady) return;
 
-  script.src = 'https://static.joinboulevard.com/injector.min.js';
-  script.async = true;
-  script.onload = function () {
     blvd.init(config);
     loaded = true;
 
@@ -62,6 +72,47 @@
       open(queued.args);
       queued = null;
     }
+  }
+
+  /* If GA never answers (ad blocker, GTM blocked, consent denied) the timeout
+     still lets people book; only attribution is lost. */
+  var gaClientId = false;
+  var gaSessionId = false;
+  var gaTimer = setTimeout(gaDone, GA_TIMEOUT);
+
+  function gaDone() {
+    if (gaReady) return;
+    gaReady = true;
+    clearTimeout(gaTimer);
+    start();
+  }
+
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function () { window.dataLayer.push(arguments); };
+  }
+
+  try {
+    window.gtag('get', config.gaMeasurementId, 'client_id', function () {
+      gaClientId = true;
+      if (gaSessionId) gaDone();
+    });
+    window.gtag('get', config.gaMeasurementId, 'session_id', function () {
+      gaSessionId = true;
+      if (gaClientId) gaDone();
+    });
+  } catch (e) {
+    gaDone();
+  }
+
+  var script = document.createElement('script');
+  var first = document.querySelector('script');
+
+  script.src = 'https://static.joinboulevard.com/injector.min.js';
+  script.async = true;
+  script.onload = function () {
+    injectorReady = true;
+    start();
   };
 
   if (first && first.parentNode) {
