@@ -314,10 +314,12 @@ before the overlay is ready (injector still downloading, GA still loading, or
 Boulevard still finishing `init`) is held and replayed once Boulevard's
 `blvd.continueInit` has built the overlay, rather than being dropped.
 
-Pages load `booking.js`, `nav.js` and `ticker.js` with a version query string
-(`booking.js?v=20261218`) because the host caches `.js` for 7 days. Bump the
-version in every page's `<script>` tag whenever one of those files changes, or
-returning visitors keep running the old copy.
+Pages load `styles.css`, `booking.js`, `nav.js` and `ticker.js` with a version
+query string (`booking.js?v=20261218`) so browsers fetch a changed file instead
+of reusing a cached copy. Bump the version in every page's tag whenever one of
+those files changes. `.htaccess` caps JS and CSS caching at 1 day (the host's
+default was 7) as a safety net for a forgotten bump, and makes browsers
+revalidate HTML on every visit.
 
 Boulevard can open the overlay directly on a service or category rather than at
 the menu. `booking.js` supports that through two optional attributes on any

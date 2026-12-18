@@ -1,0 +1,18 @@
+# Cache rules (LiteSpeed on Hostinger reads this file).
+#
+# Pages load JS and CSS with a version query string (booking.js?v=YYYYMMDD),
+# so a changed file is a new URL and the old copy is never reused. The 1-day
+# cache below is only a safety net for a forgotten version bump; the server's
+# default was 7 days.
+#
+# HTML is revalidated on every visit so visitors always get pages that point
+# at the current ?v= versions.
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
