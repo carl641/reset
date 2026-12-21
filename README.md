@@ -89,9 +89,8 @@ header panel, footer column, breadcrumb, home page band and the listing itself.
 Needling, Spinal Decompression, Electrical Stimulation, Therapeutic Ultrasound.
 Provided by `Dr. Candy, LLC`, an independent practice operating within the
 studio, which is why these pages carry a `Provided by` fact and the footer
-carries the attribution and disclaimer. The practice books through its own
-ChiroTouch patient portal rather than Boulevard, so these six pages link out
-to it instead of opening the overlay — see Booking below.
+carries the attribution and disclaimer. Their booking buttons open the same
+Boulevard overlay as every other page — see Booking below.
 
 **One page is delisted rather than deleted.** `neuro-light-therapy/` is off
 the nav, the footer, the ticker and every card grid, because it does not launch
@@ -297,16 +296,12 @@ and CTA-band buttons, the per-service "Book …" buttons on the nine wellness
 pages, and both membership tier buttons. Adding a booking button anywhere else
 is one attribute; nothing needs registering.
 
-**Chiropractic care books elsewhere.** `Dr. Candy, LLC` schedules through its
-ChiroTouch patient portal, `https://patient.chirotouch.com/DrCandyLLC`, which is
-not in Boulevard's menu. So on the six chiropractic service pages the hero and
-CTA-band buttons are plain "Book an Appointment" links to that portal, with no
-`data-blvd-book`, and the same link sits in the Chiropractic Care band on the
-services listing and under Dr. Candy's biography on the About page. The header's
-"Book a Reset" is site-wide chrome and still opens Boulevard on those pages. The
-portal opens in a new tab (`target="_blank" rel="noopener"`) because it is a
-separate site with its own multi-step flow, unlike the overlay, which keeps the
-visitor on the page.
+**Chiropractic care books through Boulevard too.** The hero and CTA-band
+"Book an Appointment" buttons on the six chiropractic service pages, the button
+in the Chiropractic Care band on the services listing, the one under Dr. Candy's
+biography on the About page, and the home hero's "Book Chiropractic" all carry
+`data-blvd-book` and open the overlay at its menu. They used to link out to the
+practice's ChiroTouch patient portal; that link is gone from the site.
 
 The buttons keep `href="#"` and the handler cancels the jump, so the markup
 still reads as a link and a click never scrolls the page. A click that lands
@@ -367,4 +362,4 @@ services page — so a change to one is a change to all three.
 
 Wellness booking buttons still point at `#` and open the Boulevard overlay at
 its menu; that was deliberate and is unchanged by the launch edits. The
-chiropractic buttons link out to the ChiroTouch portal instead.
+chiropractic buttons do the same.
