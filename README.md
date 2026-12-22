@@ -331,14 +331,15 @@ option is priced on the site but still has to be configured as a group visit in
 Boulevard — `data-blvd-visit-type="GROUP_VISIT"` is what those buttons will
 need.
 
+Gift cards don't use the overlay. Every "Purchase Gift Card" button, the footer's
+"Gift Cards" link and the Memberships page's "Buy a gift card" are plain links to
+Boulevard's hosted page, `https://blvd.me/theresetstudio/gift-cards`, in a new tab.
+
 ## Before launch
 
-Placeholder content still carried over from the mockup: the hours in the footer,
-and "Buy a gift card" — the source site points that one at its contact page,
-which this site does not have, and Boulevard sells gift cards through a separate
-hosted page rather than the booking overlay. The footer address is now the real
-one: 485 Providence St, Suite 100, Huntsville, AL 35806, in Village of
-Providence. The photographs are stock imagery from the mockup and should be
+Placeholder content still carried over from the mockup: the hours in the footer.
+The footer address is now the real one: 485 Providence St, Suite 100, Huntsville,
+AL 35806, in Village of Providence. The photographs are stock imagery from the mockup and should be
 replaced with the studio's own.
 
 Three pages borrow an existing photograph rather than carrying one of their own:
